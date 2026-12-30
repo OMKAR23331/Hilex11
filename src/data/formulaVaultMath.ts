@@ -1,0 +1,281 @@
+import { VaultFormula } from '../types';
+
+export const MATH_VAULT_FORMULAS: VaultFormula[] = [
+  // 01. Trigonometry (Class 11)
+  {
+    id: 'fv-math-trig-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-trigonometry',
+    topic: 'Identities',
+    name: 'Triple-Angle Identities',
+    expression: '\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta   |   \\cos 3\\theta = 4\\cos^3\\theta - 3\\cos\\theta',
+    variables: [
+      { symbol: '\\theta', meaning: 'Any real angle', unit: 'rad or deg' },
+    ],
+    conditions: [
+      'Valid for all θ ∈ ℝ.',
+      'For tan 3θ = (3t − t³)/(1 − 3t²), require 3θ ≠ (2k+1)π/2 and θ ≠ (2k+1)π/2.',
+    ],
+    concept: 'Expresses triple angles purely as cubic polynomials in sin θ or cos θ, turning complex sums into telescoping products.',
+    commonMistake: 'Swapping the coefficients 3 and 4 between sin 3θ (3s − 4s³) and cos 3θ (4c³ − 3c).',
+    examApplication: 'Evaluating sin θ · sin(60° − θ) · sin(60° + θ) = ¼ sin 3θ and solving cubic trigonometric equations.',
+  },
+  {
+    id: 'fv-math-trig-2',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-trigonometry',
+    topic: 'Standard Angles',
+    name: 'Exact Values of 18° and 36°',
+    expression: '\\sin 18^\\circ = \\frac{\\sqrt{5} - 1}{4}   |   \\cos 36^\\circ = \\frac{\\sqrt{5} + 1}{4}',
+    variables: [
+      { symbol: '\\sin 18^\\circ', meaning: 'Also equals cos 72°' },
+      { symbol: '\\cos 36^\\circ', meaning: 'Also equals sin 54° (half the golden ratio φ/2)' },
+    ],
+    conditions: [
+      'Exact algebraic values derived from sin(36°) = cos(54°).',
+    ],
+    concept: 'Directly links pentagon geometry and the golden ratio to exact JEE algebraic trigonometric simplifications.',
+    commonMistake: 'Swapping the minus sign (18° gets √5 − 1) with the plus sign (36° gets √5 + 1).',
+    examApplication: 'Simplifying products like sin 18° · cos 36° = 1/4 without calculators.',
+  },
+  // 02. Quadratic Equations (Class 11)
+  {
+    id: 'fv-math-quad-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-quadratic',
+    topic: 'Roots & Discriminant',
+    name: 'Vieta’s Relations & Root Difference',
+    expression: '\\alpha + \\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}   |   |\\alpha - \\beta| = \\frac{\\sqrt{D}}{|a|}',
+    variables: [
+      { symbol: 'a, b, c', meaning: 'Coefficients of ax² + bx + c = 0 (a ≠ 0)' },
+      { symbol: '\\alpha, \\beta', meaning: 'Roots of the quadratic equation' },
+      { symbol: 'D', meaning: 'Discriminant b² − 4ac' },
+    ],
+    conditions: [
+      'Requires a ≠ 0.',
+      '|α − β| = √D / |a| gives the real positive distance between roots when D ≥ 0.',
+    ],
+    concept: 'Relates symmetric functions of roots directly to coefficients without computing roots individually.',
+    commonMistake: 'Omitting the absolute value bars on |a| when a < 0.',
+    examApplication: 'Newton’s sum recurrences aS_n + bS_{n−1} + cS_{n−2} = 0 and location-of-roots inequalities.',
+  },
+  // 03. Complex Numbers (Class 11)
+  {
+    id: 'fv-math-cmp-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-complex',
+    topic: 'Rotation & Geometry',
+    name: 'Rotation Theorem (Coni’s Method)',
+    expression: '\\frac{z_2 - z_0}{z_1 - z_0} = \\frac{|z_2 - z_0|}{|z_1 - z_0|} e^{i\\theta}',
+    variables: [
+      { symbol: 'z_0', meaning: 'Pivot (vertex) complex number' },
+      { symbol: 'z_1, z_2', meaning: 'Initial and rotated endpoints' },
+      { symbol: '\\theta', meaning: 'Signed anticlockwise angle from ray z₀z₁ to ray z₀z₂', unit: 'rad' },
+    ],
+    conditions: [
+      'z₁ ≠ z₀ and z₂ ≠ z₀.',
+      'Positive θ corresponds to anticlockwise rotation in the Argand plane.',
+    ],
+    concept: 'Multiplication by e^(iθ) rotates a complex vector by θ without changing its length; dividing two vectors measures both their length ratio and included angle.',
+    commonMistake: 'Measuring θ clockwise with a positive sign instead of negative.',
+    examApplication: 'Equilateral triangles (z₁² + z₂² + z₃² = z₁z₂ + z₂z₃ + z₃z₁), squares, and perpendicular chords.',
+  },
+  // 04. Sequences & Series (Class 11)
+  {
+    id: 'fv-math-seq-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-sequences',
+    topic: 'Means & Inequalities',
+    name: 'AM–GM–HM Inequality',
+    expression: '\\frac{a_1 + \\cdots + a_n}{n} \\ge (a_1 \\cdots a_n)^{1/n} \\ge \\frac{n}{1/a_1 + \\cdots + 1/a_n}',
+    variables: [
+      { symbol: 'a_1, \\ldots, a_n', meaning: 'Positive real numbers' },
+      { symbol: 'n', meaning: 'Number of terms (n ≥ 1)' },
+    ],
+    conditions: [
+      'STRICTLY requires every a_i > 0.',
+      'Equality holds if and only if a₁ = a₂ = … = a_n.',
+    ],
+    concept: 'Provides sharp global minimum or maximum bounds instantly whenever a product or sum of positive variables is constant.',
+    commonMistake: 'Applying AM ≥ GM to variables that can take negative values (like sin x or real x without restricting x > 0).',
+    examApplication: 'Minimum values of expressions like 2^(sin²x) + 2^(cos²x) or weighted AM–GM optimization.',
+  },
+  // 05. Binomial Theorem (Class 11)
+  {
+    id: 'fv-math-bin-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-binomial',
+    topic: 'General Term',
+    name: 'General Term of Binomial Expansion',
+    expression: 'T_{r+1} = {}^{n}C_r\\, a^{n-r}\\, b^r',
+    variables: [
+      { symbol: 'T_{r+1}', meaning: 'The (r + 1)-th term of (a + b)^n' },
+      { symbol: 'n', meaning: 'Positive integer exponent' },
+      { symbol: 'r', meaning: 'Index running from 0 to n' },
+    ],
+    conditions: [
+      'Valid for n ∈ ℕ; expansion has (n + 1) terms.',
+      'For negative/fractional n, require |x| < 1 in (1 + x)^n.',
+    ],
+    concept: 'Isolates any single coefficient, constant term, or rational term without expanding the entire polynomial.',
+    commonMistake: 'Confusing the index r with the term number (e.g. the 5th term corresponds to r = 4, not r = 5).',
+    examApplication: 'Term independent of x, remainder theorems via (md ± 1)^k, and multinomial expansions.',
+  },
+  // 06. Straight Lines & Circles (Class 11)
+  {
+    id: 'fv-math-lc-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-lines-circles',
+    topic: 'Straight Lines',
+    name: 'Foot of Perpendicular & Mirror Image',
+    expression: '\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = -k\\frac{a x_1 + b y_1 + c}{a^2 + b^2}',
+    variables: [
+      { symbol: '(x_1, y_1)', meaning: 'Given external point' },
+      { symbol: 'a, b, c', meaning: 'Coefficients of line ax + by + c = 0 (a² + b² ≠ 0)' },
+      { symbol: 'k', meaning: 'k = 1 for foot of perpendicular; k = 2 for mirror image' },
+    ],
+    conditions: [
+      'Line must be written in standard form ax + by + c = 0 with c moved to the left side.',
+    ],
+    concept: 'Moves along the normal vector (a, b) by the signed perpendicular distance once (foot) or twice (reflection).',
+    commonMistake: 'Forgetting the negative sign before k or forgetting to move the constant c to the LHS.',
+    examApplication: 'Reflected ray problems, shortest distance from a point to a curve, and triangle orthocentres.',
+  },
+  // 07. Conic Sections (Class 11)
+  {
+    id: 'fv-math-con-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-conics',
+    topic: 'Tangents & Chords',
+    name: 'Universal Conic Equations: T = 0 & T = S₁',
+    expression: 'T = 0\\;(\\text{tangent / chord of contact})   |   T = S_1\\;(\\text{chord with given midpoint})',
+    variables: [
+      { symbol: 'T', meaning: 'Polarized form (x²→xx₁, y²→yy₁, x→(x+x₁)/2, y→(y+y₁)/2)' },
+      { symbol: 'S_1', meaning: 'Value of curve equation S(x₁, y₁)' },
+    ],
+    conditions: [
+      'T = 0 gives tangent if (x₁, y₁) lies ON the conic, chord of contact if OUTSIDE.',
+      'T = S₁ requires midpoint (x₁, y₁) to lie strictly inside the region where the chord exists.',
+    ],
+    concept: 'One single algebraic template unifies tangent, chord of contact, and bisected chord equations across circles, parabolas, ellipses, and hyperbolas.',
+    commonMistake: 'Substituting xy as x₁y₁ instead of (xy₁ + x₁y)/2 when general second-degree terms appear.',
+    examApplication: 'Finding the locus of midpoints of chords and tangent pairs from an external point.',
+  },
+  // 08. Limits & Derivatives (Class 11)
+  {
+    id: 'fv-math-lim-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11',
+    chapterId: 'math-limits',
+    topic: 'Indeterminate Forms',
+    name: '1^∞ Exponential Limit Formula',
+    expression: '\\lim_{x \\to a} [f(x)]^{g(x)} = \\exp\\!\\left(\\lim_{x \\to a} g(x)[f(x) - 1]\\right)',
+    variables: [
+      { symbol: 'f(x)', meaning: 'Base function tending to 1 as x → a' },
+      { symbol: 'g(x)', meaning: 'Exponent function tending to ±∞ as x → a' },
+    ],
+    conditions: [
+      'MUST verify f(x) → 1 AND g(x) → ±∞ simultaneously before applying.',
+      'Do NOT apply to 0^∞, ∞^0, or 2^∞.',
+    ],
+    concept: 'Follows from taking logarithms and using ln(1 + u) ~ u as u → 0.',
+    commonMistake: 'Applying it blindly when the base approaches a value slightly different from 1 (e.g. 2) or when f(x) is identically 1.',
+    examApplication: 'Trigonometric and rational limits involving cos(x)^(1/x²) or ((x+a)/(x+b))^x.',
+  },
+  // 09. P&C & Probability (Class 11–12)
+  {
+    id: 'fv-math-prob-1',
+    subject: 'mathematics',
+    classLevel: 'Class 11–12',
+    chapterId: 'math-probability',
+    topic: 'Conditional Probability',
+    name: 'Bayes’ Theorem',
+    expression: 'P(E_k \\mid A) = \\frac{P(E_k)\\,P(A \\mid E_k)}{\\sum_{i=1}^{n} P(E_i)\\,P(A \\mid E_i)}',
+    variables: [
+      { symbol: 'E_1, \\ldots, E_n', meaning: 'Mutually exclusive and exhaustive partition of sample space' },
+      { symbol: 'A', meaning: 'Observed event with P(A) > 0' },
+      { symbol: 'P(E_k \\mid A)', meaning: 'Posterior probability of cause E_k given A occurred' },
+    ],
+    conditions: [
+      'Events E_i must be pairwise disjoint and cover the entire sample space (∑ P(E_i) = 1).',
+      'Total probability P(A) must be strictly positive.',
+    ],
+    concept: 'Updates prior belief P(E_k) after observing evidence A by weighing the likelihood of A under each hypothesis.',
+    commonMistake: 'Confusing P(A | E_k) with P(E_k | A), or forgetting to include every possible cause in the denominator.',
+    examApplication: 'Urn transfers, diagnostic test accuracy, and machine-defect attribution problems.',
+  },
+  // 10. Matrices & Determinants (Class 12)
+  {
+    id: 'fv-math-mat-1',
+    subject: 'mathematics',
+    classLevel: 'Class 12',
+    chapterId: 'math-matrices',
+    topic: 'Adjoint & Determinant',
+    name: 'Adjoint Determinant & Nested Adjoint Rules',
+    expression: '|\\operatorname{adj}(A)| = |A|^{n-1}   |   \\operatorname{adj}(\\operatorname{adj}(A)) = |A|^{n-2} A',
+    variables: [
+      { symbol: 'A', meaning: 'Square matrix of order n × n' },
+      { symbol: 'n', meaning: 'Order of the matrix (n ≥ 2)' },
+      { symbol: '|A|', meaning: 'Determinant of A' },
+    ],
+    conditions: [
+      'Nested adj(adj(A)) = |A|^(n−2) A requires A to be invertible (|A| ≠ 0) and n ≥ 2.',
+      'For scalar k: |kA| = k^n |A| and adj(kA) = k^(n−1) adj(A).',
+    ],
+    concept: 'Directly derived from the fundamental identity A · adj(A) = |A| I by taking determinants on both sides.',
+    commonMistake: 'Using |kA| = k|A| instead of k^n|A|, or writing |adj(adj(A))| = |A|^(2n−2) instead of |A|^((n−1)²).',
+    examApplication: 'High-frequency JEE Main questions involving |adj(2·adj(3A))| for 3×3 matrices.',
+  },
+  // 11. Definite Integration (Class 12)
+  {
+    id: 'fv-math-di-1',
+    subject: 'mathematics',
+    classLevel: 'Class 12',
+    chapterId: 'math-definite-integration',
+    topic: 'Properties of Integrals',
+    name: 'King’s Property & Newton–Leibniz Rule',
+    expression: '\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx   |   \\frac{d}{dx}\\int_{g(x)}^{h(x)} f(t)\\,dt = f(h)h\' - f(g)g\'',
+    variables: [
+      { symbol: 'a, b', meaning: 'Constant finite limits of integration' },
+      { symbol: 'g(x), h(x)', meaning: 'Differentiable lower and upper limit functions' },
+      { symbol: 'f', meaning: 'Integrable (continuous for Leibniz) function' },
+    ],
+    conditions: [
+      'Leibniz rule requires f(t) continuous on the interval and g, h differentiable at x.',
+      'Adding original and King-transformed integrals solves ∫ f(x)/[f(x)+f(a+b−x)] dx = (b−a)/2.',
+    ],
+    concept: 'King’s property reflects the interval [a, b] onto itself to cancel symmetric trig/exponential terms; Leibniz differentiates integrals with moving endpoints.',
+    commonMistake: 'Forgetting to multiply by the chain-rule derivatives h′(x) and g′(x) in the Leibniz rule.',
+    examApplication: 'Solving 1^∞/0/0 L’Hôpital limits containing integrals and symmetric definite integrals.',
+  },
+  // 12. Vectors & 3D Geometry (Class 12)
+  {
+    id: 'fv-math-v3d-1',
+    subject: 'mathematics',
+    classLevel: 'Class 12',
+    chapterId: 'math-vectors-3d',
+    topic: '3D Lines',
+    name: 'Shortest Distance Between Two Skew Lines',
+    expression: 'd = \\left|\\frac{(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)}{|\\vec{b}_1 \\times \\vec{b}_2|}\\right|',
+    variables: [
+      { symbol: 'd', meaning: 'Perpendicular shortest distance between the lines', unit: 'length units' },
+      { symbol: '\\vec{a}_1, \\vec{a}_2', meaning: 'Position vectors of known points on L₁ and L₂' },
+      { symbol: '\\vec{b}_1, \\vec{b}_2', meaning: 'Direction vectors of L₁ and L₂' },
+    ],
+    conditions: [
+      'Valid ONLY for non-parallel (skew) lines where b₁ × b₂ ≠ 0.',
+      'If lines are parallel (b₁ ∥ b₂), use d = |(a₂ − a₁) × b| / |b| instead.',
+    ],
+    concept: 'Projects the vector joining any two points on the lines onto their unique common perpendicular direction (b₁ × b₂).',
+    commonMistake: 'Applying the skew-line formula to parallel lines where b₁ × b₂ = 0 gives 0/0.',
+    examApplication: 'Almost every JEE Main shift tests shortest distance or coplanarity check (d = 0).',
+  },
+];

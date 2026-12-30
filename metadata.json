@@ -1,0 +1,6 @@
+{
+  "name": "Sutra — Fast JEE Revision",
+  "description": "Fast revision companion for JEE aspirants with interactive flashcards, frequently asked chapter questions, formula sheets, and concise short notes across Physics, Chemistry, and Mathematics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

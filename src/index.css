@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-sunken: var(--surface-sunken);
+  --color-elevated: var(--surface-elevated);
+  --color-line: var(--border-hairline);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-ink-soft: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #eee9e0;
+  --surface-card: #f7f4ed;
+  --surface-sunken: #e5dfd2;
+  --surface-elevated: #fbf9f4;
+  --border-hairline: #d6cec0;
+  --border-strong: #bfb5a4;
+  --ink-primary: #1f2328;
+  --ink-secondary: #495059;
+  --ink-muted: #656c75;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #12151a;
+  --surface-card: #191d24;
+  --surface-sunken: #14181e;
+  --surface-elevated: #212630;
+  --border-hairline: #2a303b;
+  --border-strong: #3a4250;
+  --ink-primary: #e4e0d8;
+  --ink-secondary: #aeb4bf;
+  --ink-muted: #848c99;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--surface-canvas);
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* 3D Flashcard Flip — Grid-stacked so tall mobile cards & equations never clip */
+.flashcard-perspective {
+  perspective: 1400px;
+}
+
+.flashcard-inner {
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* KaTeX typography harmony with Sutra Night Charcoal & Warm Paper */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+  line-height: 1.35;
+}
+
+.sutra-math-inline .katex {
+  font-size: 1.02em;
+  white-space: nowrap;
+}
+
+.sutra-formula-block .katex {
+  font-size: 1.08em;
+}
+
+.katex-display {
+  margin: 0.35em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15em 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+}
+
+/* Subtle custom scrollbars for formula tables */
+.clean-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.3);
+  border-radius: 999px;
+}
+
+/* Print optimization for Short Notes */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
